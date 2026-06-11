@@ -1,47 +1,31 @@
 # copy-tournament
 
-A [Claude](https://claude.com/claude-code) skill for picking the single best version of a short, high-stakes line of copy: a headline, tagline, CTA, email subject line, push notification, app store title, or any line that has to win a reader in a couple of seconds.
+A Claude skill that picks the best version of a short line of copy by running it as a bracket instead of guessing.
 
-Instead of producing one rewrite and hoping, the skill runs a structured elimination **tournament**: it generates many genuinely different candidates, pits them head to head under the eyes of the people who actually decide whether copy works (a cold reader, a conversion copywriter, a skeptic), stress-tests the finalists with a "say-it-back" check, and crowns one winner with the reasoning attached.
+You give it a headline, tagline, CTA, subject line, push notification, app store title, anything that has to land in two seconds. It generates a field of genuinely different candidates, runs single elimination, judges each matchup as a few real readers (a cold first-time reader, a conversion copywriter, a skeptic), stress-tests the last two by writing out what a cold reader would say the product does, and returns one winner with the bracket attached.
 
-## Why
-
-Short copy fails in ways the writer can't feel from the inside. A line makes perfect sense to *you* because you already know what it means. The tournament forces every candidate through cold readers and adversarial checks, which is the only reliable way to catch the line that quietly confuses everyone but you.
-
-It also gives you a **defensible** decision. "I like this one" loses arguments. "This won a bracket and here's the paraphrase a cold reader gave back" wins them.
+The reason it works: you can't feel how your own line reads, because you already know what it means. The line that quietly confuses everyone but you survives every solo rewrite. Forcing each candidate past cold readers is the only reliable way to catch it. It also gives you a decision you can defend. "I like this one" loses arguments with a cofounder. "This won the bracket, here is the paraphrase a cold reader gave back" does not.
 
 ## Install
-
-Drop the `copy-tournament/` folder into your skills directory:
-
-- **Claude Code:** `~/.claude/skills/copy-tournament/`
-- **Project-scoped:** `.claude/skills/copy-tournament/` inside your repo
 
 ```bash
 git clone https://github.com/zahmed333/copy-tournament.git
 cp -r copy-tournament/copy-tournament ~/.claude/skills/copy-tournament
 ```
 
-Then just ask Claude to help with a headline (see triggers below) and it will pick up the skill.
+For one project instead of globally, copy it to `.claude/skills/copy-tournament/` inside the repo.
 
-## When it triggers
+Then ask Claude to help with a headline and it picks up the skill on its own.
 
-Choosing or improving a headline, hero headline, tagline, slogan, CTA button, email subject line, push notification, app store title/subtitle, ad copy, or value proposition. Phrases like "which of these is better," "help me word this," "is this a good headline," "my headline isn't landing," or sharing one line with a story of it falling flat.
+## What it needs from you
 
-## What you give it
+The product and the one thing it does that competitors don't. The audience and what actually makes them act. Any hard constraints (length, brand voice, banned words). And if you have a line that's already failing, the line plus the story of how it landed. "I had to explain it and my cofounder didn't react" is the most useful thing you can give it, because it points at the exact defect to design against.
 
-- The product and its real differentiator
-- The audience and what actually makes them act
-- Hard constraints (length, brand voice, banned words/punctuation)
-- Failure data, if any (the current line and how it landed)
+## What it gives back
 
-## What you get back
+The winner, the runner-up (a ready A/B challenger), a short reason it won grounded in what was broken before, the cold reader's paraphrase as proof it reads clean, and the full bracket so you can see the angles that lost.
 
-- The **winner** (exact text)
-- The **runner-up** (a ready-made A/B challenger)
-- A short **rationale** grounded in why the old line was failing
-- The **say-it-back transcript** for the winner, as proof it reads unambiguously
-- The **full bracket** so you can see the road not taken
+There is a worked run in [copy-tournament/examples/headline-tournament.md](copy-tournament/examples/headline-tournament.md).
 
 ## License
 
