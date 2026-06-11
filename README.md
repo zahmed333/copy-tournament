@@ -1,6 +1,6 @@
 # copy-tournament
 
-A Claude skill that picks the best version of a short line of copy by running it as a bracket instead of guessing.
+A skill that picks the best version of a short line of copy by running it as a bracket instead of guessing.
 
 You give it a headline, tagline, CTA, subject line, push notification, app store title, anything that has to land in two seconds. It generates a field of genuinely different candidates, runs single elimination, judges each matchup as a few real readers (a cold first-time reader, a conversion copywriter, a skeptic), stress-tests the last two by writing out what a cold reader would say the product does, and returns one winner with the bracket attached.
 
